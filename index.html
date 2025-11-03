@@ -1,9 +1,11 @@
 <!DOCTYPE html>
 <html lang="zh-TW">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>AI個人化拍攝助手</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="mobile-web-app-capable" content="yes">
+    <title>AI個人化拍攝助手</title>
     <style>
         * {
             margin: 0;
@@ -18,16 +20,17 @@
             overflow: hidden;
         }
 
-        /* 手機容器 */
-        .phone-container {
-            max-width: 400px;
-            height: 100vh;
-            margin: 0 auto;
-            background: white;
-            display: flex;
-            flex-direction: column;
-            box-shadow: 0 0 50px rgba(0,0,0,0.1);
-        }
+        /* 手機容器 */
+        .phone-container {
+            width: 100%;
+            max-width: 400px;
+            height: 100vh;
+            margin: 0 auto;
+            background: white;
+            display: flex;
+            flex-direction: column;
+            box-shadow: 0 0 50px rgba(0,0,0,0.1);
+        }
 
         /* 狀態欄 */
         .status-bar {
@@ -1336,19 +1339,21 @@
             transform: scale(0.95);
         }
 
-        /* 底部導航 */
-        .bottom-nav {
-            position: fixed;
-            bottom: 0;
-            width: 100%;
-            max-width: 400px;
-            background: white;
-            display: flex;
-            justify-content: space-around;
-            padding: 0.8rem 0;
-            box-shadow: 0 -2px 10px rgba(0,0,0,0.1);
-            z-index: 100;
-        }
+        /* 底部導航 */
+        .bottom-nav {
+            position: fixed;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100%;
+            max-width: 400px;
+            background: white;
+            display: flex;
+            justify-content: space-around;
+            padding: 0.8rem 0;
+            box-shadow: 0 -2px 10px rgba(0,0,0,0.1);
+            z-index: 100;
+        }
 
         .nav-item {
             flex: 1;
@@ -1380,15 +1385,22 @@
             font-weight: 500;
         }
 
-        /* 響應式 */
-        @media (min-width: 401px) {
-            body {
-                display: flex;
-                align-items: center;
-                justify-content: center;
-                background: #e5e5e5;
-            }
-        }
+        /* 響應式 */
+        @media (max-width: 400px) {
+            .phone-container {
+                max-width: 100%;
+                box-shadow: none;
+            }
+        }
+
+        @media (min-width: 401px) {
+            body {
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                background: #e5e5e5;
+            }
+        }
 
         /* 隱藏的文件輸入 */
         #fileInput, #tagFileInput {
